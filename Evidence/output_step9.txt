@@ -1,0 +1,22 @@
+﻿--- Test 32: staff benefit is deducted after completion ---
+Amount due: UGX 1,000
+Completed: True
+Benefit balance now: UGX 0
+--- Test 33: a used-up benefit means the staff member pays in full ---
+Amount due: UGX 5,000
+Benefit balance still: UGX 0
+--- Test 34: two cleared visits cannot overspend one benefit ---
+Both cleared. Due: 0 and 0
+First completed: True
+Balance after first: UGX 3,000
+Second completed: False
+Second status: REJECTED
+Reason: Benefit no longer available: UGX 5,000 needed but only UGX 3,000 left.
+Balance after rejection: UGX 3,000
+--- Test 35: students and visitors are unaffected (same call) ---
+Nakato Faith -> COMPLETED
+Walk-in Visitor -> COMPLETED
+Tuition clearance still: 80
+--- Test 36: a negative benefit amount is rejected ---
+Rejected: Benefit amount cannot be negative!
+Balance still: UGX 3,000

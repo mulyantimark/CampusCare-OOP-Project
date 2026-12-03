@@ -1,0 +1,32 @@
+﻿--- Test 16: valid vitals ---
+36.8 72 65
+--- Test 17: invalid vitals are rejected ---
+Rejected: Temperature must be between 30 and 45!
+Rejected: Pulse must be between 30 and 220!
+Rejected: Weight must be between 1 and 300!
+--- Test 18: valid student consultation (PENDING -> CLEARED -> COMPLETED) ---
+Status: PENDING
+Cleared: True
+Status: CLEARED
+Amount due: UGX 0
+Status: COMPLETED
+--- Test 19: low clearance is REJECTED and the student is unchanged ---
+Cleared: False
+Status: REJECTED
+Reason: Clearance denied: Mukasa Peter has 30% tuition clearance (minimum is 50%).
+Clearance still: 30
+--- Test 20: illegal transitions are blocked ---
+Rejected: Illegal transition: cannot complete a consultation that is REJECTED.
+Rejected: Illegal transition: cannot complete a consultation that is PENDING.
+Rejected: Illegal transition: cannot clear a consultation that is COMPLETED.
+--- Test 21: overpayment is blocked ---
+Amount due: UGX 5,000
+Rejected: Payment must be exactly UGX 5,000!
+Status after rejected payment: CLEARED
+Status after correct payment: COMPLETED
+--- Test 22: status is read-only ---
+Rejected: status cannot be changed directly.
+Status still: COMPLETED
+--- Test 23: invalid vitals stop the consultation being created ---
+Rejected: Temperature must be between 30 and 45!
+Vitals inside consultation: 36.8 72

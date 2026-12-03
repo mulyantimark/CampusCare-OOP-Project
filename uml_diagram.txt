@@ -1,0 +1,119 @@
+classDiagram
+    direction TB
+
+    class Patient {
+        <<abstract>>
+        #_name : str
+        #_patient_id : str
+        +name : str
+        +patient_id : str  «read-only»
+        #_clean_text(value, field_name) str
+        #_clean_number(value, field_name) number
+        #_validate_cost(cost) number
+        +calculate_payable(cost)* number
+        +apply_benefit(covered) void
+    }
+    class StudentPatient {
+        +MIN_CLEARANCE : int
+        #_reg_no : str
+        #_tuition_clearance : number
+        +reg_no : str
+        +tuition_clearance : number
+        +calculate_payable(cost) number
+    }
+    class StaffPatient {
+        #_department : str
+        #_benefit_balance : number
+        +department : str
+        +benefit_balance : number
+        +calculate_payable(cost) number
+        +apply_benefit(covered) void
+    }
+    class VisitorPatient {
+        +calculate_payable(cost) number
+    }
+
+    class MedicalService {
+        <<abstract>>
+        #_service_name : str
+        +service_name : str
+        #_positive_number(value, field_name) number
+        +calculate_cost()* number
+    }
+    class TriageService {
+        #_consultation_fee : number
+        +consultation_fee : number
+        +calculate_cost() number
+    }
+    class PharmacyService {
+        #_unit_price : number
+        #_quantity : int
+        +unit_price : number
+        +quantity : int
+        +calculate_cost() number
+    }
+    class LabTestService {
+        +SAMPLE_HANDLING_FEE : int
+        #_test_fee : number
+        +test_fee : number
+        +calculate_cost() number
+    }
+
+    class MedicalVitals {
+        #_temperature : number
+        #_pulse : number
+        #_weight : number
+        +temperature : number
+        +pulse : number
+        +weight : number
+    }
+
+    class Consultation {
+        +PENDING : str
+        +CLEARED : str
+        +COMPLETED : str
+        +REJECTED : str
+        #_patient : Patient
+        #_service : MedicalService
+        #_vitals : MedicalVitals
+        #_status : str
+        #_cost : number
+        #_amount_due : number
+        #_rejection_reason : str
+        +status : str  «read-only»
+        +amount_due : number  «read-only»
+        +clear() bool
+        +complete(amount_paid) bool
+    }
+
+    class HealthCentre {
+        #_name : str
+        -__patients : dict
+        -__consultations : dict
+        -__next_number : int
+        +register_patient(patient) void
+        +find_patient(patient_id) Patient
+        +list_patients() list
+        +book_consultation(patient_id, service, temperature, pulse, weight) str
+        +find_consultation(consultation_id) Consultation
+        +clear_consultation(consultation_id) bool
+        +complete_consultation(consultation_id, amount_paid) bool
+        +list_consultations() list
+        +count_by_status(status) int
+    }
+
+    Patient <|-- StudentPatient
+    Patient <|-- StaffPatient
+    Patient <|-- VisitorPatient
+
+    MedicalService <|-- TriageService
+    MedicalService <|-- PharmacyService
+    MedicalService <|-- LabTestService
+
+    Consultation "1" *-- "1" MedicalVitals : owns
+    Consultation "0..*" --> "1" Patient : is for
+    Consultation "0..*" --> "1" MedicalService : charges for
+
+    HealthCentre "1" o-- "0..*" Patient : registers
+    HealthCentre "1" *-- "0..*" Consultation : creates and keeps
+    

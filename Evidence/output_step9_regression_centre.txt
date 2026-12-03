@@ -1,0 +1,28 @@
+﻿--- Test 24: register patients ---
+Registered: 4
+--- Test 25: duplicate ID and unknown patient are rejected ---
+Rejected: Patient ID P001 is already registered!
+Registered still: 4
+Rejected: Unknown patient ID: P999
+--- Test 26: valid student transaction ---
+C001 cleared: True
+C001 status: COMPLETED
+--- Test 27: rejected transaction (low clearance) ---
+C002 cleared: False
+C002 status: REJECTED
+Peter's clearance still: 30
+--- Test 28: staff and visitor transactions (polymorphism) ---
+Ms. Nambi owes UGX 1,000
+C003 status: COMPLETED
+Walk-in Visitor owes UGX 5,000
+C004 status: COMPLETED
+--- Test 29: invalid vitals store nothing ---
+Rejected: Temperature must be between 30 and 45!
+Consultations before/after: 4 4
+--- Test 30: the registry is protected ---
+Registered after clearing the copy: 4
+Rejected: the internal registry is private.
+--- Test 31: summary ---
+COMPLETED : 3
+REJECTED : 1
+PENDING : 0

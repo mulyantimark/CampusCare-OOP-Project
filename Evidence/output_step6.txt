@@ -1,0 +1,92 @@
+﻿--- Test 1: valid objects ---
+Nakato Faith 80
+Dr. Okello 500000
+Walk-in Visitor
+--- Test 2: invalid input is rejected ---
+Rejected: Patient name must be non-empty text!
+Rejected: Tuition clearance must be between 0 and 100!
+--- Test 3: rejected change left the object unchanged ---
+80
+--- Test 4: POLYMORPHISM - same call, different behaviour ---
+Nakato Faith pays UGX 0
+Dr. Okello pays UGX 0
+Walk-in Visitor pays UGX 20,000
+--- Test 5: student with insufficient clearance is rejected ---
+Rejected: Clearance denied: Mukasa Peter has 30% tuition clearance (minimum is 50%).
+Clearance after rejection: 30
+--- Test 6: staff with a small balance pays the difference ---
+Ms. Nambi owes UGX 15,000
+Benefit balance is still UGX 5,000
+--- Test 7: negative cost is rejected ---
+Rejected: Cost cannot be negative!
+--- Test 8: abstract Patient cannot be created directly ---
+Rejected: Patient is abstract and cannot be instantiated.
+--- Test 9: wrong data types are rejected cleanly ---
+Rejected: Tuition clearance must be a number!
+Rejected: Staff benefit balance cannot be negative!
+--- Test 10: empty reg_no and department are rejected ---
+Rejected: Registration number must be non-empty text!
+Rejected: Department must be non-empty text!
+--- Test 11: patient ID is read-only ---
+Rejected: patient ID cannot be changed.
+ID is still: P001
+--- Test 12: POLYMORPHISM with services - same call, different pricing ---
+Triage: UGX 5,000
+Paracetamol: UGX 6,000
+Malaria Test: UGX 10,000
+--- Test 13: invalid service data is rejected ---
+Rejected: Service name must be non-empty text!
+Rejected: Unit price must be greater than zero!
+Rejected: Quantity must be a whole number greater than zero!
+--- Test 14: abstract MedicalService cannot be created directly ---
+Rejected: MedicalService is abstract and cannot be instantiated.
+--- Test 15: BOTH hierarchies working together ---
+Triage: Walk-in Visitor pays UGX 5,000 | Ms. Nambi pays UGX 0
+Paracetamol: Walk-in Visitor pays UGX 6,000 | Ms. Nambi pays UGX 1,000
+Malaria Test: Walk-in Visitor pays UGX 10,000 | Ms. Nambi pays UGX 5,000
+--- Test 1: valid objects ---
+Nakato Faith 80
+Dr. Okello 500000
+Walk-in Visitor
+--- Test 2: invalid input is rejected ---
+Rejected: Patient name must be non-empty text!
+Rejected: Tuition clearance must be between 0 and 100!
+--- Test 3: rejected change left the object unchanged ---
+80
+--- Test 4: POLYMORPHISM - same call, different behaviour ---
+Nakato Faith pays UGX 0
+Dr. Okello pays UGX 0
+Walk-in Visitor pays UGX 20,000
+--- Test 5: student with insufficient clearance is rejected ---
+Rejected: Clearance denied: Mukasa Peter has 30% tuition clearance (minimum is 50%).
+Clearance after rejection: 30
+--- Test 6: staff with a small balance pays the difference ---
+Ms. Nambi owes UGX 15,000
+Benefit balance is still UGX 5,000
+--- Test 7: negative cost is rejected ---
+Rejected: Cost cannot be negative!
+--- Test 8: abstract Patient cannot be created directly ---
+Rejected: Patient is abstract and cannot be instantiated.
+--- Test 9: wrong data types are rejected cleanly ---
+Rejected: Tuition clearance must be a number!
+Rejected: Staff benefit balance cannot be negative!
+--- Test 10: empty reg_no and department are rejected ---
+Rejected: Registration number must be non-empty text!
+Rejected: Department must be non-empty text!
+--- Test 11: patient ID is read-only ---
+Rejected: patient ID cannot be changed.
+ID is still: P001
+--- Test 12: POLYMORPHISM with services - same call, different pricing ---
+Triage: UGX 5,000
+Paracetamol: UGX 6,000
+Malaria Test: UGX 10,000
+--- Test 13: invalid service data is rejected ---
+Rejected: Service name must be non-empty text!
+Rejected: Unit price must be greater than zero!
+Rejected: Quantity must be a whole number greater than zero!
+--- Test 14: abstract MedicalService cannot be created directly ---
+Rejected: MedicalService is abstract and cannot be instantiated.
+--- Test 15: BOTH hierarchies working together ---
+Triage: Walk-in Visitor pays UGX 5,000 | Ms. Nambi pays UGX 0
+Paracetamol: Walk-in Visitor pays UGX 6,000 | Ms. Nambi pays UGX 1,000
+Malaria Test: Walk-in Visitor pays UGX 10,000 | Ms. Nambi pays UGX 5,000
